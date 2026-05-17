@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Task{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Edit Task</h1>
+
+<div class="card p-4">
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Task Title</label>
+
+            <input
+                type="text"
+                name="title"
+                class="form-control"
+                value="{{ task[1] }}"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+
+            <textarea
+                name="desc"
+                class="form-control"
+                rows="4"
+            >{{ task[2] }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Status</label>
+
+            <select
+                name="status"
+                class="form-control"
+            >
+
+                <option value="Pending"
+                    {% if task[3] == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="In Progress"
+                    {% if task[3] == 'In Progress' %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="Completed"
+                    {% if task[3] == 'Completed' %}selected{% endif %}>
+                    Completed
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Priority</label>
+
+            <select
+                name="priority"
+                class="form-control"
+            >
+
+                <option value="Low"
+                    {% if task[4] == 'Low' %}selected{% endif %}>
+                    Low
+                </option>
+
+                <option value="Medium"
+                    {% if task[4] == 'Medium' %}selected{% endif %}>
+                    Medium
+                </option>
+
+                <option value="High"
+                    {% if task[4] == 'High' %}selected{% endif %}>
+                    High
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Due Date</label>
+
+            <input
+                type="date"
+                name="due"
+                class="form-control"
+                value="{{ task[5] }}"
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Task
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
